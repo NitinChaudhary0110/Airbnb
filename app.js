@@ -3,7 +3,6 @@ require('dotenv').config();
 }
 
 
-
 let express = require("express");
 // getting-started.js
 const mongoose = require('mongoose');
@@ -42,8 +41,6 @@ app.engine('ejs', ejsMate);
 
 //Static file
 app.use(express.static(path.join(__dirname, "public")));
-app.use(express.static(path.join(__dirname, "public")));
-
 
 
 const db_Url=process.env.ATLASDB_URL;
@@ -62,19 +59,19 @@ async function main() {
 const store=MongoStore.create({
     mongoUrl:db_Url,
     crypto:{
-        secret:process.env.SECRECT
+        secret:process.env.SECRET
     },
     touchAfter:24*3600,
 });
 
-store.on("error",()=>{
+store.on("error",(err)=>{
     console.log("Error in mongoose session store",err);
 })
 
 //session 
 const sessionoptions={
     store,
-  secret: process.env.SECRECT,
+  secret: process.env.SECRET,
   resave: false,
   saveUninitialized: true,
   cookie:{
@@ -83,9 +80,6 @@ const sessionoptions={
     httpOnly:true
   }
 }
-
-
-
 
 app.use(session(sessionoptions));
 app.use(flash());
